@@ -11,6 +11,8 @@ export async function GET(req) {
     const { data: gigs, error: dbError } = await supabase
       .from('concerts')
       .select('id,act,date,venue,location,comments,status,start,end,url')
+      // Gigs synced from the Protokoll app never go into the subscription
+      .eq('source', 'manual')
       .order('date', { ascending: true });
 
     if (dbError) {
