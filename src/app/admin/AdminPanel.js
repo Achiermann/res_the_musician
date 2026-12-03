@@ -217,15 +217,19 @@ export default function AdminPanel() {
   });
 
   /*** CALENDAR FUNCTIONS ***/
+  // react-calendar passes Dates at local midnight; toISOString() would shift them to the previous day
+  function toLocalDateString(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+
   function handleDateClick(date) {
-    const formattedDate = date.toISOString().split('T')[0];
-    setFormData((prev) => ({ ...prev, date: formattedDate }));
+    setFormData((prev) => ({ ...prev, date: toLocalDateString(date) }));
     setShowNewGigForm(true);
   }
 
   function getTileContent({ date, view }) {
     if (view === 'month') {
-      const dateString = date.toISOString().split('T')[0];
+      const dateString = toLocalDateString(date);
       const gigsOnDate = gigs.filter((gig) => gig.date === dateString);
 
       if (gigsOnDate.length > 0) {
